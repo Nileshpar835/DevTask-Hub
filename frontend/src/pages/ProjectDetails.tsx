@@ -12,13 +12,14 @@ import {
     removeProjectMember,
     fetchProjectPullRequests,
     syncProjectPullRequests,
+    fetchAssignableUsers,
     type ProjectDetail,
     type ProjectMember,
     type ProjectStatus,
-    type ProjectPullRequest
+    type ProjectPullRequest,
+    type AssignableUser
 } from "../api/projects";
 
-import { fetchUsers, type UserSummary } from "../api/users";
 import { isAxiosError } from "axios";
 import { Modal } from "../components/ui/Modal";
 import { Badge } from "../components/ui/Badge";
@@ -39,8 +40,8 @@ export default function ProjectDetails() {
     const [syncingPrs, setSyncingPrs] = useState(false);
     const [prSyncMessage, setPrSyncMessage] = useState<string | null>(null);
 
-    // Available users for Add Member dropdown (if Admin)
-    const [availableUsers, setAvailableUsers] = useState<UserSummary[]>([]);
+    // Available users for Add Member dropdown (Admin or ProjectManager)
+    const [availableUsers, setAvailableUsers] = useState<AssignableUser[]>([]);
 
     // Edit Modal State
     const [isEditOpen, setIsEditOpen] = useState(false);
@@ -107,9 +108,9 @@ export default function ProjectDetails() {
     }, [loadProjects]);
 
     useEffect(() => {
-        if (user?.role === "Admin") {
-            fetchUsers()
-                .then((users) => setAvailableUsers(users.filter(u => u.isActive)))
+        if (user?.role === "Admin" || user?.role === "ProjectManager") {
+            fetchAssignableUsers()
+                .then((users) => setAvailableUsers(users))
                 .catch(() => setAvailableUsers([]));
         }
     }, [user]);
@@ -515,7 +516,7 @@ export default function ProjectDetails() {
                                         </td>
                                         <td>{member.email}</td>
                                         <td>
-                                            <Badge variant="neutral">{member.role}</Badge>
+                                            <Badge variant={member.role === "Admin" ? "primary" : member.role === "ProjectManager" ? "warning" : "neutral"}>{member.role}</Badge>
                                         </td>
                                         <td>{formatDate(member.addedAtUtc)}</td>
                                         {isOwnerOrAdmin && (
@@ -622,7 +623,7 @@ export default function ProjectDetails() {
                                 <option value="">-- Choose an active user --</option>
                                 {nonMemberUsers.map((u) => (
                                     <option key={u.id} value={u.id}>
-                                        {u.fullname} ({u.email}) — {u.role}
+                                        {u.fullName} ({u.email}) — {u.role}
                                     </option>
                                 ))}
                             </select>

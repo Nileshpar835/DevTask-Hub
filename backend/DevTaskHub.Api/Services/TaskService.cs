@@ -233,8 +233,8 @@ public class TaskService : ITaskService
             (TaskItemStatus.InProgress, TaskItemStatus.ToDo) => true,
             (TaskItemStatus.InReview, TaskItemStatus.Done) => true,
             (TaskItemStatus.InReview, TaskItemStatus.InProgress) => true,
-            // Reopen rule: Only Admin or Assignee can move from Done -> InProgress
-            (TaskItemStatus.Done, TaskItemStatus.InProgress) => isAdmin || task.AssigneeUserId == currentUserId,
+            // Reopen rule: Admin, Project Owner (ProjectManager), or Assignee can move from Done -> InProgress
+            (TaskItemStatus.Done, TaskItemStatus.InProgress) => isAdmin || task.Project.OwnerUserId == currentUserId || task.AssigneeUserId == currentUserId,
             _ => false
         };
 

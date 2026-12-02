@@ -28,6 +28,18 @@ export interface AdminDashboardData {
   overdueTasksCount: number;
   statusBreakdown: TaskStatusBreakdown;
   recentActivities: TaskActivityLog[];
+  totalProjectManagers?: number;
+}
+
+export interface ProjectManagerDashboardData {
+  totalManagedProjects: number;
+  activeManagedProjects: number;
+  totalProjectTasks: number;
+  overdueTasksCount: number;
+  statusBreakdown: TaskStatusBreakdown;
+  overdueTasks: UrgentTaskSummary[];
+  recentActivities: TaskActivityLog[];
+  managedProjects: ProjectSummary[];
 }
 
 export interface DeveloperDashboardData {
@@ -40,6 +52,11 @@ export interface DeveloperDashboardData {
 
 export async function fetchAdminDashboard(): Promise<AdminDashboardData> {
   const { data } = await api.get<AdminDashboardData>("/dashboard/admin");
+  return data;
+}
+
+export async function fetchProjectManagerDashboard(): Promise<ProjectManagerDashboardData> {
+  const { data } = await api.get<ProjectManagerDashboardData>("/dashboard/project-manager");
   return data;
 }
 

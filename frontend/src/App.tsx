@@ -37,7 +37,9 @@ export default function App() {
                 <Route element={<Layout />}>
                   <Route index element={<Dashboard />} />
                   <Route path="projects" element={<Projects />} />
-                  <Route path="projects/new" element={<ProjectForm />} />
+                  <Route element={<RequireRole roles={["Admin", "ProjectManager"]} />}>
+                    <Route path="projects/new" element={<ProjectForm />} />
+                  </Route>
                   <Route path="projects/:id" element={<ProjectDetails />} />
                   <Route path="projects/:id/edit" element={<ProjectForm />} />
                   <Route path="projects/:id/members" element={<ProjectMembers />} />

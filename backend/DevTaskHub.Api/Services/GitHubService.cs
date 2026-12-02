@@ -122,9 +122,14 @@ public partial class GitHubService : IGitHubService
         var repo = match.Groups[2].Value;
         var prNumber = int.Parse(match.Groups[3].Value);
 
-        if (await _db.TaskPullRequests.AnyAsync(pr => pr.TaskId == taskId && pr.RepositoryOwner == owner && pr.RepositoryName == repo && pr.PullRequestNumber == prNumber, ct))
+        var existingPr = await _db.TaskPullRequests
+            .AsNoTracking()
+            .FirstOrDefaultAsync(pr => pr.RepositoryOwner == owner && pr.RepositoryName == repo && pr.PullRequestNumber == prNumber, ct);
+        if (existingPr is not null)
         {
-            throw new ArgumentException("This Pull Request is already linked to this task.");
+            throw new InvalidOperationException(existingPr.TaskId == taskId
+                ? "This Pull Request is already linked to this task."
+                : $"This Pull Request is already linked to task #{existingPr.TaskId}.");
         }
 
         var (title, state, isDraft, author, authorAvatar, error) = await FetchPrFromGitHubAsync(owner, repo, prNumber, ct);

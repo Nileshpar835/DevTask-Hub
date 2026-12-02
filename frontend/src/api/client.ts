@@ -1,13 +1,25 @@
 import axios, { type AxiosRequestConfig } from "axios";
 
-const defaultApiHost = typeof window !== "undefined" && window.location.hostname ? window.location.hostname : "localhost";
-const API_BASE = import.meta.env.VITE_API_BASE_URL || `http://${defaultApiHost}:5109/api`;
+function getApiBase(): string {
+    if (import.meta.env.VITE_API_BASE_URL) return import.meta.env.VITE_API_BASE_URL;
+    if (typeof window === "undefined") return "http://localhost:5109/api";
+    const protocol = window.location.protocol;
+    const host = window.location.hostname;
+    if (protocol === "https:" && host.includes("devtaskhub.local")) {
+        return "https://api.devtaskhub.local/api";
+    }
+    if (protocol === "https:") {
+        return `https://${host}:5109/api`;
+    }
+    return `http://${host}:5109/api`;
+}
+const API_BASE = getApiBase();
 
 export interface AuthUser {
     id: number;
     email: string;
     fullName: string;
-    role: "Admin" | "Developer";
+    role: "Admin" | "ProjectManager" | "Developer";
     avatarUrl?: string | null;
     gitHubUsername?: string | null;
 }

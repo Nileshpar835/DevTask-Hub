@@ -25,7 +25,19 @@ public record AdminDashboardDto(
     int TotalTasks,
     int OverdueTasksCount,
     TaskStatusBreakdownDto StatusBreakdown,
-    IReadOnlyList<TaskActivityLogDto> RecentActivities
+    IReadOnlyList<TaskActivityLogDto> RecentActivities,
+    int TotalProjectManagers = 0
+);
+
+public record ProjectManagerDashboardDto(
+    int TotalManagedProjects,
+    int ActiveManagedProjects,
+    int TotalProjectTasks,
+    int OverdueTasksCount,
+    TaskStatusBreakdownDto StatusBreakdown,
+    IReadOnlyList<UrgentTaskSummaryDto> OverdueTasks,
+    IReadOnlyList<TaskActivityLogDto> RecentActivities,
+    IReadOnlyList<ProjectSummaryDto> ManagedProjects
 );
 
 public record DeveloperDashboardDto(

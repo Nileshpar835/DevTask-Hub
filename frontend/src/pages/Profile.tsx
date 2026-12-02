@@ -91,7 +91,7 @@ export default function Profile() {
           <div>
             <span className="detail-label">Role</span>
             <div style={{ marginTop: "4px" }}>
-              <Badge variant={user?.role === "Admin" ? "primary" : "neutral"}>
+              <Badge variant={user?.role === "Admin" ? "primary" : user?.role === "ProjectManager" ? "warning" : "neutral"}>
                 {user?.role}
               </Badge>
             </div>

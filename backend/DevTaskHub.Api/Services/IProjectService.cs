@@ -12,4 +12,5 @@ public interface IProjectService
     Task<IReadOnlyList<ProjectMemberDto>> GetMembersAsync(int projectId, int currentUserId, bool isAdmin, CancellationToken ct);
     Task<ProjectMemberDto> AddMemberAsync(int projectId, int userIdToAdd, int currentUserId, bool isAdmin, CancellationToken ct);
     Task RemoveMemberAsync(int projectId, int userIdToRemove, int currentUserId, bool isAdmin, CancellationToken ct);
+    Task<IReadOnlyList<AssignableUserDto>> GetAssignableUsersAsync(CancellationToken ct);
 }

@@ -32,6 +32,7 @@ public class ExceptionHandlingMiddleware
             KeyNotFoundException knf => (HttpStatusCode.NotFound, knf.Message),
             UnauthorizedAccessException uae => (HttpStatusCode.Forbidden, uae.Message),
             ArgumentException ae => (HttpStatusCode.BadRequest, ae.Message),
+            InvalidOperationException ioe => (HttpStatusCode.BadRequest, ioe.Message),
             BadHttpRequestException bre => (HttpStatusCode.BadRequest, bre.Message),
             _ => (HttpStatusCode.InternalServerError, "An unexpected error occurred. Please try again later.")
         };

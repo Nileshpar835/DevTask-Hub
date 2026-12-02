@@ -68,6 +68,15 @@ public record AddProjectMemberRequest(
     [Required] int UserId
 );
 
+public record AssignableUserDto(
+    int Id,
+    string FullName,
+    string Email,
+    string Role,
+    string? AvatarUrl = null,
+    string? GitHubUsername = null
+);
+
 public class ProjectQueryParameters
 {
     private const int MaxPageSize = 100;

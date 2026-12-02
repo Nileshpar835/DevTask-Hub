@@ -104,6 +104,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 app.UseCors("Frontend");
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseAuthentication();   // reads/validates the JWT → fills HttpContext.User
 app.UseAuthorization();    // enforces [Authorize]
 

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { isAxiosError } from "axios";
+import { useAuth } from "../context/useAuth";
 import {
     fetchProjects,
     createProject,
@@ -13,6 +14,8 @@ import { Modal } from "../components/ui/Modal";
 import { Pagination } from "../components/ui/Pagination";
 
 export default function Projects() {
+    const { user } = useAuth();
+    const canCreateProject = user?.role === "Admin" || user?.role === "ProjectManager";
     const [data, setData] = useState<PagedResult<ProjectSummary> | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -112,9 +115,11 @@ export default function Projects() {
                     <h2>Projects</h2>
                     <p className="page-subtitle">Track and organize software repositories and tasks.</p>
                 </div>
-                <button className="btn btn-primary" onClick={() => setIsModalOpen(true)}>
-                    + New Project
-                </button>
+                {canCreateProject && (
+                    <button className="btn btn-primary" onClick={() => setIsModalOpen(true)}>
+                        + New Project
+                    </button>
+                )}
             </div>
 
             {/* Filter and Search Bar */}

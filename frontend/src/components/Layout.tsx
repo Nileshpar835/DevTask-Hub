@@ -3,12 +3,11 @@ import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
 
 interface NavItem { to: string; label: string; end?: boolean; adminOnly?: boolean }
-// Role-aware filtering (hiding "Users" from non-admins) arrives in 4.3.
 const NAV_ITEMS: NavItem[] = [
     { to: "/", label: "Dashboard", end: true },
     { to: "/projects", label: "Projects" },
     { to: "/tasks", label: "Tasks" },
-    { to: "/users", label: "Users" },
+    { to: "/users", label: "Users", adminOnly: true },
     { to: "/profile", label: "Profile" },
 ];
 
