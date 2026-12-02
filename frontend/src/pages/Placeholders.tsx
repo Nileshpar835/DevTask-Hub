@@ -60,7 +60,7 @@ export function Forbidden() {
         <p className="detail-desc" style={{ marginBottom: "24px" }}>
           You do not have the required permissions to view this resource. Contact your administrator if you need access.
         </p>
-        <Link to="/" className="btn btn-primary">
+        <Link to="/dashboard" className="btn btn-primary">
           ← Return to Dashboard
         </Link>
       </div>
@@ -80,9 +80,14 @@ export function NotFound() {
         <p className="detail-desc" style={{ marginBottom: "24px" }}>
           The page or route you are attempting to access does not exist or has been relocated.
         </p>
-        <Link to="/" className="btn btn-primary">
-          ← Return to Dashboard
-        </Link>
+        <div style={{ display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap" }}>
+          <Link to="/" className="btn">
+            Home Page
+          </Link>
+          <Link to="/dashboard" className="btn btn-primary">
+            ← Return to Dashboard
+          </Link>
+        </div>
       </div>
     </div>
   );

@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
 
 interface NavItem { to: string; label: string; end?: boolean; adminOnly?: boolean }
 const NAV_ITEMS: NavItem[] = [
-    { to: "/", label: "Dashboard", end: true },
+    { to: "/dashboard", label: "Dashboard", end: true },
     { to: "/projects", label: "Projects" },
     { to: "/tasks", label: "Tasks" },
     { to: "/users", label: "Users", adminOnly: true },
@@ -12,7 +12,8 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 const TITLES: Record<string, string> = {
-    "/": "Dashboard",
+    "/": "Home",
+    "/dashboard": "Dashboard",
     "/login": "Sign in",
     "/register": "Create account",
     "/users": "Users",
@@ -30,12 +31,19 @@ function titleFor(path: string): string {
 export default function Layout() {
     const [open, setOpen] = useState(false);
     const { pathname } = useLocation();
+    const navigate = useNavigate();
     const { user, logout } = useAuth();
     const visibleNav = NAV_ITEMS.filter((item) => !item.adminOnly || user?.role === "Admin");
+
+    async function handleLogout() {
+        await logout();
+        navigate("/");
+    }
+
     return (
         <div className={`app${open ? " nav-open" : ""}`}>
             <aside className="sidebar">
-                <div className="brand">DevTask Hub</div>
+                <Link to="/" className="brand brand-link">DevTask Hub</Link>
                 <nav className="nav">
                     {visibleNav.map((item) => (
                         <NavLink
@@ -54,7 +62,7 @@ export default function Layout() {
                         <>
                             <div>{user.fullName}</div>
                             <div className="user-role">{user.role}</div>
-                            <button type="button" onClick={() => void logout()}>Sign Out</button>
+                            <button type="button" onClick={() => void handleLogout()}>Sign Out</button>
                         </>
                     ) : (
                         "Not signed in"
