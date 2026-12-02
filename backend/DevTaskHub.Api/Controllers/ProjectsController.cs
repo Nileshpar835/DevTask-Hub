@@ -39,11 +39,20 @@ public class ProjectsController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = Role.AdminOrProjectManager)]
     public async Task<ActionResult<ProjectSummaryDto>> CreateProject(CreateProjectRequest request, CancellationToken ct)
     {
         var (userId, _) = GetCurrentUserInfo();
         var created = await _projects.CreateProjectAsync(request, userId, ct);
         return CreatedAtAction(nameof(GetProjectById), new { id = created.Id }, created);
+    }
+
+    [HttpGet("assignable-users")]
+    [Authorize(Roles = Role.AdminOrProjectManager)]
+    public async Task<ActionResult<IReadOnlyList<AssignableUserDto>>> GetAssignableUsers(CancellationToken ct)
+    {
+        var users = await _projects.GetAssignableUsersAsync(ct);
+        return Ok(users);
     }
 
     [HttpPut("{id:int}")]

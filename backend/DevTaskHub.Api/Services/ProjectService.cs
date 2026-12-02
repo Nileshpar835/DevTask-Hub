@@ -329,4 +329,21 @@ public class ProjectService : IProjectService
         _db.ProjectMembers.Remove(member);
         await _db.SaveChangesAsync(ct);
     }
+
+    public async Task<IReadOnlyList<AssignableUserDto>> GetAssignableUsersAsync(CancellationToken ct) =>
+        await _db.Users
+            .AsNoTracking()
+            .Include(u => u.Role)
+            .Include(u => u.GitHubAccount)
+            .Where(u => u.IsActive)
+            .OrderBy(u => u.FullName)
+            .Select(u => new AssignableUserDto(
+                u.Id,
+                u.FullName,
+                u.Email,
+                u.Role != null ? u.Role.Role : Role.Developer,
+                u.GitHubAccount != null ? u.GitHubAccount.AvatarUrl : null,
+                u.GitHubAccount != null ? u.GitHubAccount.GitHubUsername : null
+            ))
+            .ToListAsync(ct);
 }

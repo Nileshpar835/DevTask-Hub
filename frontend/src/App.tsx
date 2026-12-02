@@ -11,6 +11,7 @@ import {
 import "./App.css";
 
 // Lazy-loaded route chunks (code splitting)
+const Home = lazy(() => import("./pages/Home"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Projects = lazy(() => import("./pages/Projects"));
 const ProjectDetails = lazy(() => import("./pages/ProjectDetails"));
@@ -28,16 +29,19 @@ export default function App() {
         <BrowserRouter>
           <Suspense fallback={<div className="page-state" style={{ padding: "40px", textAlign: "center" }}>Loading view…</div>}>
             <Routes>
-              {/* Public Auth Routes */}
+              {/* Public Landing & Auth Routes */}
+              <Route path="/" element={<Home />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
 
               {/* Protected Routes inside Layout Shell */}
               <Route element={<ProtectedRoute />}>
                 <Route element={<Layout />}>
-                  <Route index element={<Dashboard />} />
+                  <Route path="dashboard" element={<Dashboard />} />
                   <Route path="projects" element={<Projects />} />
-                  <Route path="projects/new" element={<ProjectForm />} />
+                  <Route element={<RequireRole roles={["Admin", "ProjectManager"]} />}>
+                    <Route path="projects/new" element={<ProjectForm />} />
+                  </Route>
                   <Route path="projects/:id" element={<ProjectDetails />} />
                   <Route path="projects/:id/edit" element={<ProjectForm />} />
                   <Route path="projects/:id/members" element={<ProjectMembers />} />
@@ -55,6 +59,9 @@ export default function App() {
                   <Route path="*" element={<NotFound />} />
                 </Route>
               </Route>
+
+              {/* Public Fallback */}
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </BrowserRouter>

@@ -64,7 +64,14 @@ public class UserService : IUserService
 
     public async Task<UserSummaryDto> ChangeRoleAsync(int id, int newRoleId, int currentUserId, CancellationToken ct = default)
     {
-        if (newRoleId != Role.AdminId && newRoleId != Role.DeveloperId)
+        var roleNameMap = new Dictionary<int, string>
+        {
+            [Role.AdminId] = Role.Admin,
+            [Role.ProjectManagerId] = Role.ProjectManager,
+            [Role.DeveloperId] = Role.Developer
+        };
+
+        if (!roleNameMap.TryGetValue(newRoleId, out var newRoleName))
             throw new KeyNotFoundException($"Role #{newRoleId} does not exist.");
 
         var user = await _db.Users
@@ -83,8 +90,6 @@ public class UserService : IUserService
                 throw new InvalidOperationException("Cannot demote the last remaining active Administrator.");
             }
         }
-
-        var newRoleName = newRoleId == Role.AdminId ? Role.Admin : Role.Developer;
 
         if (user.Role == null)
         {
@@ -121,7 +126,8 @@ public class UserService : IUserService
         Task.FromResult<IReadOnlyList<RoleDto>>(new List<RoleDto>
         {
             new(Role.AdminId, Role.Admin, "Administrator with full system access"),
-            new(Role.DeveloperId, Role.Developer, "Software Developer with project and task access")
+            new(Role.ProjectManagerId, Role.ProjectManager, "Project Manager with project and team governance access"),
+            new(Role.DeveloperId, Role.Developer, "Software Developer with assigned project and task access")
         });
 
     public async Task DeleteAsync(int id, int currentUserId, CancellationToken ct = default)

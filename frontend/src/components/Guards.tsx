@@ -10,10 +10,11 @@ export function ProtectedRoute() {
     return <Outlet />;
 }
 
-export function RequireRole({ role }: { role: "Admin" }) {
+export function RequireRole({ role, roles }: { role?: "Admin" | "ProjectManager" | "Developer"; roles?: Array<"Admin" | "ProjectManager" | "Developer"> }) {
     const { user, loading } = useAuth();
     if (loading) return <p className="page-state">Loading...</p>;
     if (!user) return <Navigate to="/login" replace />;
-    if (user.role !== role) return <Navigate to="/403" replace />;
+    const allowed = roles ?? (role ? [role] : []);
+    if (!allowed.includes(user.role)) return <Navigate to="/403" replace />;
     return <Outlet />;
 }

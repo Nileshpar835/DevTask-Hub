@@ -132,8 +132,9 @@ export default function TaskDetails() {
   }, [loadTask]);
 
   const isAdmin = user?.role === "Admin";
+  const isProjectManager = user?.role === "ProjectManager";
   const isAssignee = task && user?.id === task.assigneeUserId;
-  const isCreatorOrAdmin = isAdmin || (task && user?.id === task.createdByUserId);
+  const isCreatorOrAdmin = isAdmin || isProjectManager || (task && user?.id === task.createdByUserId);
 
   async function handleLinkPr(e: FormEvent) {
     e.preventDefault();
@@ -236,7 +237,7 @@ export default function TaskDetails() {
       case "InReview":
         return ["Done", "InProgress"];
       case "Done":
-        return (isAdmin || isAssignee) ? ["InProgress"] : [];
+        return (isAdmin || isProjectManager || isAssignee) ? ["InProgress"] : [];
     }
   }
 

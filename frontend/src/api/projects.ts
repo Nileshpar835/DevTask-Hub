@@ -140,6 +140,20 @@ export async function removeProjectMember(projectId: number, memberUserId: numbe
     await api.delete(`/projects/${projectId}/members/${memberUserId}`);
 }
 
+export interface AssignableUser {
+    id: number;
+    fullName: string;
+    email: string;
+    role: string;
+    avatarUrl?: string | null;
+    gitHubUsername?: string | null;
+}
+
+export async function fetchAssignableUsers(): Promise<AssignableUser[]> {
+    const { data } = await api.get<AssignableUser[]>("/projects/assignable-users");
+    return data;
+}
+
 export async function fetchProjectPullRequests(projectId: number): Promise<ProjectPullRequest[]> {
     const { data } = await api.get<ProjectPullRequest[]>(`/projects/${projectId}/pull-requests`);
     return data;

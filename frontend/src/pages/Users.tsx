@@ -279,6 +279,7 @@ export default function Users() {
             ) : (
               <>
                 <option value="Admin">Admin</option>
+                <option value="ProjectManager">ProjectManager</option>
                 <option value="Developer">Developer</option>
               </>
             )}
@@ -383,7 +384,7 @@ export default function Users() {
                       </td>
                       <td className="text-muted">{u.email}</td>
                       <td>
-                        <Badge variant={isAdminUser ? "primary" : "neutral"}>
+                        <Badge variant={isAdminUser ? "primary" : u.role === "ProjectManager" ? "warning" : "neutral"}>
                           {u.role}
                         </Badge>
                       </td>
